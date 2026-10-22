@@ -41,7 +41,7 @@ to be taken to the original project's Github page.
 
 ## Known Issues
 
-Some debugging is required for the declarative array that holds the argument strings for the 'Random Mutators'. Fixed version is in the pipeline.
+Some debugging is required for the associative array that holds the argument strings for the 'Random Mutators'. Fixed version is in the pipeline.
 
 ### Additional Features
 
