@@ -45,12 +45,14 @@ rndopt[opt5]=" -s 2 -t 2 --no-mangling "
 rndopt[opt6]=" --choose-mutators token/forcode -s 1"
 rndopt[opt7]="--choose-mutators compress/gzip -s 1 "
  
- 
+
+rand=$[ $RANDOM % 8 ]
+
 obfs(){
    
     arg1=$1
     arg2=$2
-
+    RANDVAL=$3
    
     if [[ "$arg1" == "c" && "$arg2" == "default" ]]; then
         read -p "Command to Obfuscate: " cmd
@@ -65,14 +67,12 @@ obfs(){
     elif [[ "$arg1" == "c" && "$arg2" == "random" ]]; then
         read -p "Command to Obfuscate: " cmd
 
-		rand=$[ $RANDOM % 8 ]
-        bashfuscator -c "$cmd" "${rndopt[$rand]}" -o outfile.sh
+        bashfuscator -c "$cmd" "${rndopt[$RANDVAL]}" -o outfile.sh
     
     elif [[ "$arg1" == "i" && "$arg2" == "random" ]]; then
         read -p "Path to file: " infile
         
-        rand=$[ $RANDOM % 8 ] 
-        bashfuscator --file "$infile" "${rndopt[$rand]}" -o outfile.sh
+        bashfuscator --file "$infile" "${rndopt[$RANDVAL]}" -o outfile.sh
     
     elif  [[ "$arg1" == "c" && "$arg2" == "custom" ]]; then
         read -p "Command to Obfuscate: " cmd
@@ -144,7 +144,7 @@ read -p "Choice: " choice
 if [[ "$choice" == "1" ]]; then
     MUTATORS='random' 
     if [[ "$INPUT" == "c" ]]; then
-        obfs "$INPUT" "$MUTATORS"
+        obfs "$INPUT" "$MUTATORS" "$rand"
     fi
 elif [[ "$choice" == "2" ]]; then
     MUTATORS='custom'
