@@ -95,7 +95,7 @@ obfs(){
 
 # Check to see if Bashfuscator is installed
 # May add function to auto install it if user desires
-if ! command -v bashfucator &>/dev/null; then
+if ! command -v bashfuscator &>/dev/null; then
     warning "Bashfuscator not found"
     sleep 2 && clear
     notification_b "Please install Bashfuscator"
