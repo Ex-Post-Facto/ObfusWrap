@@ -15,6 +15,8 @@ CYAN=$ESC"33;36m"
 RED=$ESC"31;01m"
 GREEN=$ESC"32;01m"
 
+set -eou pipefail
+
 # Warning
 warning(){
 	echo -e "\n$RED [!] $1 $RESET\n"
@@ -62,13 +64,15 @@ obfs(){
         
     elif [[ "$arg1" == "c" && "$arg2" == "random" ]]; then
         read -p "Command to Obfuscate: " cmd
-    
-        bashfuscator -c "$cmd" rand=$[ $RANDOM % 7 ] && ${rndopt[$rand]} -o outfile.sh
+
+		rand=$[ $RANDOM % 8 ]
+        bashfuscator -c "$cmd" "${rndopt[$rand]}" -o outfile.sh
     
     elif [[ "$arg1" == "i" && "$arg2" == "random" ]]; then
         read -p "Path to file: " infile
         
-        bashfuscator --file "$infile" rand=$[ $RANDOM % 7 ] && ${rndopt[$rand]} -o outfile.sh
+        rand=$[ $RANDOM % 8 ] 
+        bashfuscator --file "$infile" "${rndopt[$rand]}" -o outfile.sh
     
     elif  [[ "$arg1" == "c" && "$arg2" == "custom" ]]; then
         read -p "Command to Obfuscate: " cmd
